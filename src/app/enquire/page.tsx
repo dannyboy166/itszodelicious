@@ -52,7 +52,7 @@ export default function EnquirePage() {
             </div>
           ) : (
             <form
-              action="https://formsubmit.co/hello@itzdelicious.com"
+              action="https://formsubmit.co/hello@itszodelicious.com.au"
               method="POST"
               onSubmit={() => setSubmitted(true)}
               className="bg-white rounded-3xl p-8 sm:p-10 shadow-sm space-y-6"
@@ -149,10 +149,10 @@ export default function EnquirePage() {
           <div className="mt-12 text-center">
             <p className="text-dark/50 text-sm mb-2">Or email directly:</p>
             <a
-              href="mailto:hello@itzdelicious.com"
+              href="mailto:hello@itszodelicious.com.au"
               className="text-primary font-medium hover:text-primary-dark transition-colors"
             >
-              hello@itzdelicious.com
+              hello@itszodelicious.com.au
             </a>
           </div>
         </div>

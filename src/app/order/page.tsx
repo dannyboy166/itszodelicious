@@ -56,7 +56,7 @@ export default function OrderPage() {
             </div>
           ) : (
             <form
-              action="https://formsubmit.co/hello@itzdelicious.com"
+              action="https://formsubmit.co/hello@itszodelicious.com.au"
               method="POST"
               encType="multipart/form-data"
               onSubmit={() => setSubmitted(true)}
@@ -415,10 +415,10 @@ export default function OrderPage() {
           <div className="mt-12 text-center">
             <p className="text-dark/50 text-sm mb-2">Or email directly:</p>
             <a
-              href="mailto:hello@itzdelicious.com"
+              href="mailto:hello@itszodelicious.com.au"
               className="text-primary font-medium hover:text-primary-dark transition-colors"
             >
-              hello@itzdelicious.com
+              hello@itszodelicious.com.au
             </a>
           </div>
         </div>
