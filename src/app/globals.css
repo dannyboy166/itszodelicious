@@ -50,12 +50,15 @@ body {
   animation: slideUp 0.5s ease-out forwards;
 }
 
-/* Gallery image hover */
-.gallery-item {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+/* Gallery image hover — only on devices that actually support hover (not touch),
+   so scrolling on mobile doesn't trigger a sticky/flickering scale. */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
 
-.gallery-item:hover {
-  transform: scale(1.02);
-  box-shadow: 0 10px 40px rgba(232, 154, 179, 0.2);
+  .gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 40px rgba(232, 154, 179, 0.2);
+  }
 }

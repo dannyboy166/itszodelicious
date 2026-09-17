@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Zoe | It's Zo Delicious",
-  description: "Meet Zoe, the baker behind It's Zo Delicious. Homemade cupcakes and cakes from Sydney's Northern Beaches.",
+  title: "About Zoe — The Baker Behind It's Zo Delicious",
+  description:
+    "Meet Zoe, the baker behind It's Zo Delicious. Homemade cupcakes, custom cakes and dessert boxes from Sydney's Northern Beaches.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -25,19 +27,15 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
             {/* Photo */}
-            <div className="flex-1 w-full max-w-sm">
-              <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-xl bg-light-pink">
-                {/* Placeholder for Zoe's photo */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
-                  <div className="w-24 h-24 rounded-full bg-primary/20 flex items-center justify-center mb-4">
-                    <svg className="w-12 h-12 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                  </div>
-                  <p className="text-primary/60 text-sm font-medium">
-                    Zoe&apos;s photo coming soon
-                  </p>
-                </div>
+            <div className="flex-1 w-full max-w-md">
+              <div className="relative aspect-[3/2] rounded-3xl overflow-hidden shadow-xl bg-light-pink">
+                <Image
+                  src="/images/hero/hero-cupcake-box.jpg"
+                  alt="Zoe holding a box of freshly baked cupcakes from It's Zo Delicious"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                />
               </div>
             </div>
 
@@ -64,9 +62,6 @@ export default function AboutPage() {
                   attention to detail, and a whole lot of love. Every cupcake is baked fresh,
                   every design is hand-decorated, and every order is made just for you.
                 </p>
-                <p className="text-dark/50 italic text-sm">
-                  (Zoe - update this with your own story!)
-                </p>
               </div>
 
               <div className="mt-8">
@@ -88,7 +83,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
             <div>
               <div className="w-14 h-14 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
                 </svg>
               </div>
@@ -97,7 +92,7 @@ export default function AboutPage() {
             </div>
             <div>
               <div className="w-14 h-14 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
               </div>
@@ -106,7 +101,7 @@ export default function AboutPage() {
             </div>
             <div>
               <div className="w-14 h-14 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
