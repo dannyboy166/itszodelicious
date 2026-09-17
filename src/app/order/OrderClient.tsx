@@ -13,21 +13,55 @@ export default function OrderClient() {
     e.preventDefault();
     setSending(true);
     setError(false);
+    const data = new FormData(e.currentTarget);
     try {
       const res = await fetch(
         "https://formsubmit.co/ajax/hello@itszodelicious.com.au",
         {
           method: "POST",
           headers: { Accept: "application/json" },
-          body: new FormData(e.currentTarget),
+          body: data,
         }
       );
       if (!res.ok) throw new Error("Submission failed");
       setSubmitted(true);
+      // Also save the booking to Zoe's admin calendar. Non-blocking: the email
+      // above is the source of truth, so a calendar-save failure never breaks
+      // the customer's order.
+      void saveToCalendar(data);
     } catch {
       setError(true);
     } finally {
       setSending(false);
+    }
+  };
+
+  const saveToCalendar = async (data: FormData) => {
+    const val = (k: string) => (data.get(k)?.toString() ?? "").trim();
+    // Prefer the pickup/delivery date; fall back to the event date.
+    const date = val("pickup_delivery_date") || val("event_date");
+    const name = val("name");
+    if (!date || !name) return; // no date = nothing to place on the calendar
+    const contact = [val("email"), val("phone")].filter(Boolean).join(" · ");
+    const flavours = val("flavours") || val("cake_flavour") || val("cookie_flavours");
+    try {
+      await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          date,
+          name,
+          productType: val("product_type"),
+          quantity: val("quantity"),
+          flavours,
+          contact,
+          fulfilment: val("pickup_or_delivery"),
+          notes: val("additional_notes") || val("theme_special_requests") || val("design_description"),
+          source: "order-form",
+        }),
+      });
+    } catch {
+      /* calendar save is best-effort; the email already went through */
     }
   };
 
