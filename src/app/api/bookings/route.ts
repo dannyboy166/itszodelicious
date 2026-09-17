@@ -33,6 +33,22 @@ export async function POST(request: Request) {
   const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const source = body.source === "manual" ? "manual" : "order-form";
 
+  // Product-specific detail rows: [{label, value}], keeping only filled ones.
+  let details: { label: string; value: string }[] | undefined;
+  if (Array.isArray(body.details)) {
+    details = body.details
+      .filter(
+        (d): d is { label: string; value: string } =>
+          !!d &&
+          typeof d === "object" &&
+          typeof (d as { label?: unknown }).label === "string" &&
+          typeof (d as { value?: unknown }).value === "string"
+      )
+      .map((d) => ({ label: d.label.trim(), value: d.value.trim() }))
+      .filter((d) => d.value);
+    if (details.length === 0) details = undefined;
+  }
+
   try {
     const booking = await addBooking({
       date,
@@ -43,6 +59,9 @@ export async function POST(request: Request) {
       contact: str(body.contact),
       notes: str(body.notes),
       fulfilment: str(body.fulfilment),
+      eventDate: str(body.eventDate) || undefined,
+      details,
+      hasAttachment: body.hasAttachment === true,
       source,
     });
     return Response.json({ ok: true, booking }, { status: 201 });

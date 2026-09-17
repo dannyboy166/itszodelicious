@@ -44,6 +44,29 @@ export default function OrderClient() {
     if (!date || !name) return; // no date = nothing to place on the calendar
     const contact = [val("email"), val("phone")].filter(Boolean).join(" · ");
     const flavours = val("flavours") || val("cake_flavour") || val("cookie_flavours");
+
+    // Capture every product-specific field the customer filled in, so Zoe
+    // sees the full order on the calendar — not just the shared fields.
+    const detailFields: { label: string; key: string }[] = [
+      { label: "Buttercream colour", key: "buttercream_colour" },
+      { label: "Theme / requests", key: "theme_special_requests" },
+      { label: "Cake size", key: "cake_size" },
+      { label: "Tiers", key: "number_of_tiers" },
+      { label: "Filling", key: "filling" },
+      { label: "Design", key: "design_description" },
+      { label: "Cookie flavours", key: "cookie_flavours" },
+    ];
+    const details = detailFields
+      .map((f) => ({ label: f.label, value: val(f.key) }))
+      .filter((d) => d.value);
+
+    // Event date, only if it differs from the pickup date we're filing under.
+    const eventDate = val("event_date");
+
+    const attachment = data.get("attachment");
+    const hasAttachment =
+      attachment instanceof File && attachment.size > 0;
+
     try {
       await fetch("/api/bookings", {
         method: "POST",
@@ -56,7 +79,10 @@ export default function OrderClient() {
           flavours,
           contact,
           fulfilment: val("pickup_or_delivery"),
-          notes: val("additional_notes") || val("theme_special_requests") || val("design_description"),
+          notes: val("additional_notes"),
+          eventDate: eventDate && eventDate !== date ? eventDate : "",
+          details,
+          hasAttachment,
           source: "order-form",
         }),
       });

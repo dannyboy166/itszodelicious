@@ -12,6 +12,9 @@ type Booking = {
   contact?: string;
   notes?: string;
   fulfilment?: string;
+  eventDate?: string;
+  details?: { label: string; value: string }[];
+  hasAttachment?: boolean;
   source: "order-form" | "manual";
   createdAt: string;
 };
@@ -325,8 +328,28 @@ export default function AdminClient() {
                         {b.contact && (
                           <p className="text-sm text-dark/50">✉️ {b.contact}</p>
                         )}
+                        {b.eventDate && (
+                          <p className="text-sm text-dark/50">
+                            🎉 Event: {prettyDate(b.eventDate)}
+                          </p>
+                        )}
+                        {b.details && b.details.length > 0 && (
+                          <ul className="text-sm text-dark/50 mt-1 space-y-0.5">
+                            {b.details.map((d, i) => (
+                              <li key={i}>
+                                <span className="text-dark/40">{d.label}:</span>{" "}
+                                {d.value}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {b.hasAttachment && (
+                          <p className="text-sm text-gold-dark mt-1">
+                            📎 Inspiration photo attached — see email
+                          </p>
+                        )}
                         {b.notes && (
-                          <p className="text-sm text-dark/50 mt-1">{b.notes}</p>
+                          <p className="text-sm text-dark/50 mt-1">📝 {b.notes}</p>
                         )}
                       </div>
                       <div className="flex gap-1 shrink-0">
