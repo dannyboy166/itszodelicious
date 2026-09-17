@@ -72,9 +72,15 @@ public/images/
 - **`/admin`** — password-protected calendar of bookings. Login sets an httpOnly HMAC
   cookie keyed by env var **`ADMIN_PASSWORD`** (set in all Vercel envs). `noindex` +
   robots-disallowed. Zoe views/adds/edits/deletes bookings by tapping a calendar day.
-- **Storage:** Vercel Blob store `zobookings`, a single JSON file `bookings/bookings.json`
-  (`@vercel/blob`; `BLOB_READ_WRITE_TOKEN` auto-set by the store link). Data layer:
-  `src/lib/bookings.ts`. Auth: `src/lib/auth.ts`. Note Blob has brief read-after-write lag.
+- **Storage:** **PRIVATE** Vercel Blob store `zobookings-priv`, ONE blob per booking at
+  `bookings/<id>.json` (not one shared file — that had a concurrent-write race). Blobs are
+  private (hold customer PII); reads go through the authenticated `get(path, {access:"private"})`
+  API, NOT public URLs — raw blob URLs return 403 to anon. Writes cap field length (1000) and
+  details rows (20). `@vercel/blob`; `BLOB_READ_WRITE_TOKEN` auto-set by the store link. Data
+  layer: `src/lib/bookings.ts`. Auth: `src/lib/auth.ts`. NOTE: Blob `list()` has brief
+  read-after-write lag — the admin UI updates local state optimistically to compensate; don't
+  reintroduce a blind re-list-after-write. Private stores need Vercel CLI ≥59 to create
+  (`vercel blob create-store <name> --access private`).
 - **Routes:** `POST /api/bookings` is **public** (order form auto-save + manual add);
   `GET/PATCH/DELETE` require auth. `POST/DELETE /api/admin/login` log in/out.
 - **Order form auto-save:** `OrderClient.tsx` POSTs each order to `/api/bookings` after the
