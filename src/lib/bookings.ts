@@ -1,4 +1,4 @@
-import { list, put, del } from "@vercel/blob";
+import { list, put, del, get } from "@vercel/blob";
 
 // A single booking record. `date` is the pickup/delivery date in YYYY-MM-DD form
 // so it groups cleanly onto a calendar day.
@@ -25,19 +25,54 @@ export type Booking = {
 // same time would each read-modify-write that shared file and silently clobber
 // one another. Separate files per booking means concurrent writes touch
 // different objects and can't collide.
+//
+// Blobs are PRIVATE — they hold customer PII (name/email/phone). Reads go
+// through the authenticated `get()` API using the store's RW token, so the raw
+// blob URLs are NOT publicly fetchable. All access is gated by the admin auth
+// on the API routes.
 const PREFIX = "bookings/";
 const pathFor = (id: string) => `${PREFIX}${id}.json`;
+
+// Guard field sizes so a malicious/oversized public POST can't bloat storage.
+const MAX_FIELD = 1000;
+const MAX_DETAILS = 20;
+const cap = (s: string) => (s.length > MAX_FIELD ? s.slice(0, MAX_FIELD) : s);
+
+function sanitize(
+  input: Omit<Booking, "id" | "createdAt">
+): Omit<Booking, "id" | "createdAt"> {
+  const details = (input.details ?? [])
+    .slice(0, MAX_DETAILS)
+    .map((d) => ({ label: cap(String(d.label ?? "")), value: cap(String(d.value ?? "")) }))
+    .filter((d) => d.value);
+  return {
+    date: cap(input.date),
+    name: cap(input.name),
+    productType: cap(input.productType ?? ""),
+    quantity: cap(input.quantity ?? ""),
+    flavours: cap(input.flavours ?? ""),
+    contact: cap(input.contact ?? ""),
+    notes: cap(input.notes ?? ""),
+    fulfilment: cap(input.fulfilment ?? ""),
+    eventDate: input.eventDate ? cap(input.eventDate) : undefined,
+    details: details.length ? details : undefined,
+    hasAttachment: input.hasAttachment === true,
+    source: input.source,
+  };
+}
 
 function newId(): string {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
   return `${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
 }
 
-async function readBlob(url: string): Promise<Booking | null> {
+// Read one private blob's JSON content via the authenticated get() API.
+async function readBooking(pathname: string): Promise<Booking | null> {
   try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) return null;
-    const data = (await res.json()) as Booking;
+    const res = await get(pathname, { access: "private", useCache: false });
+    if (!res || res.statusCode !== 200 || !res.stream) return null;
+    const text = await new Response(res.stream).text();
+    const data = JSON.parse(text) as Booking;
     return data && typeof data.id === "string" ? data : null;
   } catch {
     return null;
@@ -46,7 +81,7 @@ async function readBlob(url: string): Promise<Booking | null> {
 
 export async function getBookings(): Promise<Booking[]> {
   const { blobs } = await list({ prefix: PREFIX });
-  const records = await Promise.all(blobs.map((b) => readBlob(b.url)));
+  const records = await Promise.all(blobs.map((b) => readBooking(b.pathname)));
   return records
     .filter((b): b is Booking => b !== null)
     // Sort by pickup date ascending so the list reads chronologically.
@@ -55,7 +90,7 @@ export async function getBookings(): Promise<Booking[]> {
 
 async function writeBooking(booking: Booking): Promise<void> {
   await put(pathFor(booking.id), JSON.stringify(booking), {
-    access: "public",
+    access: "private",
     contentType: "application/json",
     allowOverwrite: true,
     addRandomSuffix: false,
@@ -63,18 +98,11 @@ async function writeBooking(booking: Booking): Promise<void> {
   });
 }
 
-async function findById(id: string): Promise<{ url: string; booking: Booking } | null> {
-  const { blobs } = await list({ prefix: pathFor(id), limit: 1 });
-  if (blobs.length === 0) return null;
-  const booking = await readBlob(blobs[0].url);
-  return booking ? { url: blobs[0].url, booking } : null;
-}
-
 export async function addBooking(
   input: Omit<Booking, "id" | "createdAt">
 ): Promise<Booking> {
   const booking: Booking = {
-    ...input,
+    ...sanitize(input),
     id: newId(),
     createdAt: new Date().toISOString(),
   };
@@ -86,16 +114,16 @@ export async function updateBooking(
   id: string,
   patch: Partial<Omit<Booking, "id" | "createdAt">>
 ): Promise<Booking | null> {
-  const found = await findById(id);
-  if (!found) return null;
-  const updated: Booking = { ...found.booking, ...patch, id, createdAt: found.booking.createdAt };
-  await writeBooking(updated); // overwrites only this booking's file
-  return updated;
+  const existing = await readBooking(pathFor(id));
+  if (!existing) return null;
+  const merged: Booking = { ...existing, ...patch, id, createdAt: existing.createdAt };
+  await writeBooking(merged); // overwrites only this booking's file
+  return merged;
 }
 
 export async function deleteBooking(id: string): Promise<boolean> {
-  const found = await findById(id);
-  if (!found) return false;
-  await del(found.url);
+  const existing = await readBooking(pathFor(id));
+  if (!existing) return false;
+  await del(pathFor(id));
   return true;
 }

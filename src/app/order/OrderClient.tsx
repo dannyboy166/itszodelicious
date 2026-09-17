@@ -54,7 +54,8 @@ export default function OrderClient() {
       { label: "Tiers", key: "number_of_tiers" },
       { label: "Filling", key: "filling" },
       { label: "Design", key: "design_description" },
-      { label: "Cookie flavours", key: "cookie_flavours" },
+      // Note: cookie_flavours is captured as `flavours` above, so it's not
+      // repeated here to avoid showing it twice on the calendar card.
     ];
     const details = detailFields
       .map((f) => ({ label: f.label, value: val(f.key) }))

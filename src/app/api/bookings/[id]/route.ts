@@ -18,23 +18,34 @@ export async function PATCH(
     return Response.json({ ok: false, error: "Bad request" }, { status: 400 });
   }
 
-  const str = (v: unknown) =>
-    typeof v === "string" ? v.trim() : undefined;
+  // Only apply keys the client actually sent (typeof string). An empty string
+  // is a deliberate "clear this field", so we keep it — we must NOT treat
+  // "" the same as "absent", or Zoe could never clear a wrong phone/flavour.
+  const editable = [
+    "date",
+    "name",
+    "productType",
+    "quantity",
+    "flavours",
+    "contact",
+    "notes",
+    "fulfilment",
+    "eventDate",
+  ] as const;
 
-  const patch = {
-    date: str(body.date),
-    name: str(body.name),
-    productType: str(body.productType),
-    quantity: str(body.quantity),
-    flavours: str(body.flavours),
-    contact: str(body.contact),
-    notes: str(body.notes),
-    fulfilment: str(body.fulfilment),
-  };
-  // Drop undefined keys so we only overwrite what was sent.
-  const clean = Object.fromEntries(
-    Object.entries(patch).filter(([, v]) => v !== undefined)
-  );
+  const clean: Record<string, string> = {};
+  for (const key of editable) {
+    const v = body[key];
+    if (typeof v === "string") clean[key] = v.trim();
+  }
+
+  // Date and name are required — reject an edit that would blank them out.
+  if ("date" in clean && !clean.date) {
+    return Response.json({ ok: false, error: "Date is required" }, { status: 400 });
+  }
+  if ("name" in clean && !clean.name) {
+    return Response.json({ ok: false, error: "Name is required" }, { status: 400 });
+  }
 
   const updated = await updateBooking(id, clean);
   if (!updated) {

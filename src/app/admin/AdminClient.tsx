@@ -145,27 +145,44 @@ export default function AdminClient() {
     });
   };
 
+  // Merge a booking into local state by id (replace if present, else add). Used
+  // for optimistic updates: Vercel Blob's list() is briefly stale after a write,
+  // so we trust the API's returned record immediately rather than a re-list that
+  // might momentarily "lose" a just-saved booking (which would tempt a re-save).
+  const upsertLocal = (b: Booking) =>
+    setBookings((prev) => {
+      const next = prev.filter((x) => x.id !== b.id);
+      next.push(b);
+      return next.sort((a, c) => a.date.localeCompare(c.date));
+    });
+
   const saveDraft = async () => {
     if (!draft || !draft.name.trim() || !draft.date) return;
     setSaving(true);
     try {
+      let res: Response;
       if (editing) {
-        await fetch(`/api/bookings/${editing.id}`, {
+        res = await fetch(`/api/bookings/${editing.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(draft),
         });
       } else {
-        await fetch("/api/bookings", {
+        res = await fetch("/api/bookings", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...draft, source: "manual" }),
         });
       }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        alert(data.error || "Could not save. Please try again.");
+        return;
+      }
+      if (data.booking) upsertLocal(data.booking); // optimistic, no stale re-list
+      setSelected(draft.date);
       setDraft(null);
       setEditing(null);
-      setSelected(draft.date);
-      await load();
     } finally {
       setSaving(false);
     }
@@ -173,8 +190,13 @@ export default function AdminClient() {
 
   const remove = async (b: Booking) => {
     if (!confirm(`Delete ${b.name}'s booking?`)) return;
-    await fetch(`/api/bookings/${b.id}`, { method: "DELETE" });
-    await load();
+    const res = await fetch(`/api/bookings/${b.id}`, { method: "DELETE" });
+    if (!res.ok) {
+      alert("Could not delete. Please try again.");
+      return;
+    }
+    // Remove locally right away so a stale list() can't resurrect it.
+    setBookings((prev) => prev.filter((x) => x.id !== b.id));
   };
 
   const logout = async () => {
