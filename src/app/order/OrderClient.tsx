@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import AvailabilityDatePicker from "@/components/AvailabilityDatePicker";
 
 export default function OrderClient() {
   const [submitted, setSubmitted] = useState(false);
@@ -289,11 +290,9 @@ export default function OrderClient() {
                       <label htmlFor="pickup_delivery_date" className="block text-sm font-medium text-dark mb-2">
                         Preferred Pickup/Delivery Date
                       </label>
-                      <input
-                        type="date"
+                      <AvailabilityDatePicker
                         id="pickup_delivery_date"
                         name="pickup_delivery_date"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors text-dark"
                       />
                     </div>
                   </div>

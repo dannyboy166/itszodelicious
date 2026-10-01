@@ -39,7 +39,7 @@ src/app/
   pricing/          # server component
   sitemap.ts        # generates /sitemap.xml
   robots.ts         # generates /robots.txt
-src/components/     # Navigation.tsx, Footer.tsx, HeroLottie.tsx
+src/components/     # Navigation.tsx, Footer.tsx, AvailabilityDatePicker.tsx
 public/images/
   hero/             # hero-cupcake-box.jpg (illustrated hero), hero-cupcakes.jpg (photo)
   featured/         # square cards for the homepage "Our Treats" grid
@@ -85,6 +85,12 @@ public/images/
   `GET/PATCH/DELETE` require auth. `POST/DELETE /api/admin/login` log in/out.
 - **Order form auto-save:** `OrderClient.tsx` POSTs each order to `/api/bookings` after the
   FormSubmit email succeeds — best-effort/non-blocking, email stays the source of truth.
+- **Availability (fully booked / limited days):** Zoe marks date ranges via "Block out dates"
+  (or "Change" on a selected day) in `/admin`. Stored as ONE private blob `availability.json`
+  (date → `{status: "full"|"limited", note?}`; admin-only writer, no PII; past dates pruned on
+  write). `GET /api/availability` is **public**, `PUT` is admin-only. The order form's pickup
+  date uses `src/components/AvailabilityDatePicker.tsx`: fully-booked days can't be picked,
+  limited days are flagged, and Zoe's custom note is shown. Data layer: `src/lib/availability.ts`.
 - **No online payments.** Bookings are quote-requests; payment is arranged manually.
 
 ## SEO

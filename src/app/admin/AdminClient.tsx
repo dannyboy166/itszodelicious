@@ -19,6 +19,12 @@ type Booking = {
   createdAt: string;
 };
 
+type AvailStatus = "full" | "limited";
+type Availability = Record<string, { status: AvailStatus; note?: string }>;
+type AvailDraft = { from: string; to: string; status: AvailStatus | "open"; note: string };
+
+const AVAIL_LABEL = { full: "Fully booked", limited: "Limited space" } as const;
+
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -77,13 +83,20 @@ export default function AdminClient() {
   const [editing, setEditing] = useState<Booking | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [saving, setSaving] = useState(false);
+  const [availability, setAvailability] = useState<Availability>({});
+  const [availDraft, setAvailDraft] = useState<AvailDraft | null>(null);
 
   const load = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/bookings", { cache: "no-store" });
+      const [res, availRes] = await Promise.all([
+        fetch("/api/bookings", { cache: "no-store" }),
+        fetch("/api/availability", { cache: "no-store" }),
+      ]);
       const data = await res.json();
       if (data.ok) setBookings(data.bookings);
+      const avail = await availRes.json().catch(() => ({}));
+      if (avail.ok) setAvailability(avail.availability);
     } finally {
       setLoading(false);
     }
@@ -199,6 +212,37 @@ export default function AdminClient() {
     setBookings((prev) => prev.filter((x) => x.id !== b.id));
   };
 
+  const startAvail = (date: string) => {
+    const current = availability[date];
+    setAvailDraft({
+      from: date,
+      to: date,
+      status: current?.status ?? "full",
+      note: current?.note ?? "",
+    });
+  };
+
+  const saveAvail = async () => {
+    if (!availDraft || !availDraft.from) return;
+    setSaving(true);
+    try {
+      const res = await fetch("/api/availability", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(availDraft),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        alert(data.error || "Could not save. Please try again.");
+        return;
+      }
+      setAvailability(data.availability);
+      setAvailDraft(null);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const logout = async () => {
     await fetch("/api/admin/login", { method: "DELETE" });
     window.location.reload();
@@ -220,12 +264,20 @@ export default function AdminClient() {
               {bookings.length} total · orders land here automatically
             </p>
           </div>
-          <button
-            onClick={logout}
-            className="text-sm text-dark/50 hover:text-primary transition-colors"
-          >
-            Log out
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => startAvail(selected ?? todayIso)}
+              className="text-sm bg-white border border-gray-200 text-dark px-4 py-2 rounded-full font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              Block out dates
+            </button>
+            <button
+              onClick={logout}
+              className="text-sm text-dark/50 hover:text-primary transition-colors"
+            >
+              Log out
+            </button>
+          </div>
         </div>
 
         {/* Calendar card */}
@@ -268,6 +320,7 @@ export default function AdminClient() {
               const count = byDate.get(iso)?.length ?? 0;
               const isToday = iso === todayIso;
               const isSelected = iso === selected;
+              const avail = availability[iso]?.status;
               return (
                 <button
                   key={iso}
@@ -276,9 +329,13 @@ export default function AdminClient() {
                     "aspect-square rounded-xl flex flex-col items-center justify-center text-sm transition-colors relative",
                     isSelected
                       ? "bg-primary text-white"
-                      : count > 0
-                        ? "bg-light-pink text-dark hover:bg-primary/20"
-                        : "hover:bg-gray-100 text-dark/70",
+                      : avail === "full"
+                        ? "bg-gray-200 text-dark/50 hover:bg-gray-300"
+                        : avail === "limited"
+                          ? "bg-gold/20 text-dark hover:bg-gold/30"
+                          : count > 0
+                            ? "bg-light-pink text-dark hover:bg-primary/20"
+                            : "hover:bg-gray-100 text-dark/70",
                     isToday && !isSelected ? "ring-2 ring-gold" : "",
                   ].join(" ")}
                 >
@@ -300,6 +357,18 @@ export default function AdminClient() {
             })}
           </div>
 
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 mt-4 text-xs text-dark/50">
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded bg-light-pink" /> Has bookings
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded bg-gold/20" /> {AVAIL_LABEL.limited}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded bg-gray-200" /> {AVAIL_LABEL.full}
+            </span>
+          </div>
+
           {loading && (
             <p className="text-center text-dark/40 text-sm mt-4">Loading…</p>
           )}
@@ -317,6 +386,24 @@ export default function AdminClient() {
                 className="text-sm bg-primary text-white px-4 py-2 rounded-full font-medium hover:bg-primary-dark transition-colors"
               >
                 + Add booking
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 bg-cream rounded-2xl px-4 py-3 mb-4">
+              <p className="text-sm text-dark/70">
+                Customers see:{" "}
+                <span className="font-medium text-dark">
+                  {availability[selected]
+                    ? availability[selected].note ||
+                      AVAIL_LABEL[availability[selected].status]
+                    : "Available"}
+                </span>
+              </p>
+              <button
+                onClick={() => startAvail(selected)}
+                className="text-xs text-dark/50 hover:text-primary shrink-0"
+              >
+                Change
               </button>
             </div>
 
@@ -396,6 +483,121 @@ export default function AdminClient() {
           </div>
         )}
       </div>
+
+      {/* Availability modal */}
+      {availDraft && (
+        <div
+          className="fixed inset-0 bg-dark/40 flex items-end sm:items-center justify-center z-50 p-0 sm:p-4"
+          onClick={() => setAvailDraft(null)}
+        >
+          <div
+            className="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="font-serif text-lg tracking-wide text-dark mb-1">
+              Availability
+            </h3>
+            <p className="text-sm text-dark/50 mb-4">
+              Customers see this on the order form when picking a date.
+            </p>
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-dark/60 mb-1">
+                    From
+                  </label>
+                  <input
+                    type="date"
+                    value={availDraft.from}
+                    onChange={(e) => {
+                      const from = e.target.value;
+                      setAvailDraft({
+                        ...availDraft,
+                        from,
+                        to: availDraft.to < from ? from : availDraft.to,
+                      });
+                    }}
+                    className={field}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-dark/60 mb-1">
+                    To
+                  </label>
+                  <input
+                    type="date"
+                    value={availDraft.to}
+                    min={availDraft.from}
+                    onChange={(e) =>
+                      setAvailDraft({ ...availDraft, to: e.target.value })
+                    }
+                    className={field}
+                  />
+                </div>
+              </div>
+              <div>
+                <span className="block text-xs font-medium text-dark/60 mb-1">
+                  Show as
+                </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      ["full", AVAIL_LABEL.full],
+                      ["limited", AVAIL_LABEL.limited],
+                      ["open", "Available"],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setAvailDraft({ ...availDraft, status: value })}
+                      className={[
+                        "py-2 rounded-xl text-sm border transition-colors",
+                        availDraft.status === value
+                          ? "bg-primary border-primary text-white"
+                          : "border-gray-200 text-dark/70 hover:border-primary",
+                      ].join(" ")}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {availDraft.status !== "open" && (
+                <div>
+                  <label className="block text-xs font-medium text-dark/60 mb-1">
+                    Custom message (optional)
+                  </label>
+                  <input
+                    value={availDraft.note}
+                    maxLength={80}
+                    onChange={(e) =>
+                      setAvailDraft({ ...availDraft, note: e.target.value })
+                    }
+                    className={field}
+                    placeholder={AVAIL_LABEL[availDraft.status]}
+                  />
+                </div>
+              )}
+            </div>
+            <div className="flex gap-3 mt-5">
+              <button
+                onClick={() => setAvailDraft(null)}
+                className="flex-1 py-2.5 rounded-full border border-gray-200 text-dark/60 font-medium hover:bg-gray-50 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={saveAvail}
+                disabled={saving || !availDraft.from}
+                className="flex-1 py-2.5 rounded-full bg-primary text-white font-medium hover:bg-primary-dark transition-colors disabled:opacity-60"
+              >
+                {saving ? "Saving…" : "Save"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Add / edit modal */}
       {draft && (

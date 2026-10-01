@@ -46,21 +46,23 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-dark/70 leading-relaxed">
                 <p>
-                  Welcome to It&apos;s Zo Delicious! I&apos;m Zoe, a home baker based on
-                  Sydney&apos;s beautiful Northern Beaches with a serious passion for all
-                  things sweet.
+                  I&apos;m the face behind It&apos;s Zo Delicious!
                 </p>
                 <p>
-                  What started as a love for baking in my family kitchen has grown into a
-                  small business built on one simple idea: every celebration deserves
-                  something special. Whether it&apos;s a box of beautifully piped cupcakes
-                  for a birthday, a tower of mini treats for a baby shower, or a show-stopping
-                  custom creation, I pour my heart into every single order.
+                  I&apos;ve always loved baking with my family, but my love for making all
+                  things sweet definitely came from my Nan. She was always making the most
+                  delicious treats, and some of my favourite memories are of baking
+                  alongside her.
                 </p>
                 <p>
-                  I believe that the best baked goods are made with quality ingredients,
-                  attention to detail, and a whole lot of love. Every cupcake is baked fresh,
-                  every design is hand-decorated, and every order is made just for you.
+                  What started as something I loved doing for family and friends has grown
+                  into It&apos;s Zo Delicious, where I get to create cakes and treats for all
+                  kinds of special occasions.
+                </p>
+                <p>
+                  Everything is baked from scratch with lots of care, whether it&apos;s for a
+                  birthday, celebration, or simply because you deserve something
+                  delicious! 🤍
                 </p>
               </div>
 
