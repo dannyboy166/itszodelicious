@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 const featuredProducts = [
-  { src: "/images/featured/blue-rose-cupcakes.jpg", title: "Cupcakes" },
-  { src: "/images/featured/cakes-chocolate-berry.jpg", title: "Celebration Cakes" },
-  { src: "/images/featured/number-cakes.jpg", title: "Number Cakes" },
-  { src: "/images/featured/dessert-boxes.jpg", title: "Dessert Boxes" },
-  { src: "/images/gallery/cake-oreo-drip.jpg", title: "Custom Cakes" },
-  { src: "/images/gallery/cake-easter-bunny.jpg", title: "Novelty Cakes" },
+  { src: "/images/featured/blue-rose-cupcakes.jpg", title: "Cupcakes", href: "/cupcakes-northern-beaches", alt: "Custom cupcakes on the Northern Beaches" },
+  { src: "/images/featured/cakes-chocolate-berry.jpg", title: "Birthday Cakes", href: "/birthday-cakes-northern-beaches", alt: "Chocolate berry birthday cake from It's Zo Delicious" },
+  { src: "/images/featured/number-cakes.jpg", title: "Number Cakes", href: "/number-cakes-northern-beaches", alt: "Two-layer number cakes made on the Northern Beaches" },
+  { src: "/images/featured/dessert-boxes.jpg", title: "Dessert Boxes", href: "/dessert-boxes-northern-beaches", alt: "Dessert boxes of cookies, brownies and caramel slice" },
+  { src: "/images/gallery/IMG_1752.jpg", title: "Baby Shower Cupcakes", href: "/baby-shower-cupcakes-northern-beaches", alt: "Pink baby shower cupcakes" },
+  { src: "/images/gallery/cake-easter-bunny.jpg", title: "Custom & Novelty Cakes", href: "/gallery", alt: "Easter bunny novelty buttercream cake" },
 ];
 
 export default function Home() {
@@ -83,6 +83,15 @@ export default function Home() {
             Homemade cupcakes, cakes and sweet treats made on Sydney&apos;s Northern Beaches.
             Every order is baked fresh and customised to suit your celebration.
           </p>
+          <p className="text-dark/60 leading-relaxed mt-4">
+            From <Link href="/cupcakes-northern-beaches" className="text-primary hover:text-primary-dark">custom cupcakes</Link> and{" "}
+            <Link href="/number-cakes-northern-beaches" className="text-primary hover:text-primary-dark">number cakes</Link> to{" "}
+            <Link href="/birthday-cakes-northern-beaches" className="text-primary hover:text-primary-dark">birthday cakes</Link> and{" "}
+            <Link href="/dessert-boxes-northern-beaches" className="text-primary hover:text-primary-dark">dessert boxes</Link>, I bake
+            everything from scratch and{" "}
+            <Link href="/cake-delivery-northern-beaches" className="text-primary hover:text-primary-dark">deliver across the Northern Beaches</Link>{" "}
+            — Manly, Dee Why, Brookvale, Frenchs Forest, Narrabeen, Mona Vale, Avalon and everywhere in between.
+          </p>
         </div>
       </section>
 
@@ -100,18 +109,18 @@ export default function Home() {
             {featuredProducts.map((product) => (
               <Link
                 key={product.title}
-                href="/gallery"
+                href={product.href}
                 className="group relative aspect-square rounded-2xl overflow-hidden shadow-md"
               >
                 <Image
                   src={product.src}
-                  alt={product.title}
+                  alt={product.alt}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 768px) 50vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-4">
                   <p className="text-white font-medium text-sm sm:text-base">{product.title}</p>
                 </div>
               </Link>

@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { services } from "@/lib/services";
 
 export default function Footer() {
   return (
     <footer className="bg-dark text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
             <h3 className="font-script text-3xl text-primary mb-1">it&apos;s zo</h3>
@@ -33,6 +34,23 @@ export default function Footer() {
                     className="text-gray-400 text-sm hover:text-primary transition-colors"
                   >
                     {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Cakes & treats — keyword landing pages */}
+          <div>
+            <h4 className="font-semibold text-sm tracking-wider mb-4">CAKES &amp; TREATS</h4>
+            <ul className="space-y-2">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/${s.slug}`}
+                    className="text-gray-400 text-sm hover:text-primary transition-colors"
+                  >
+                    {s.label} Northern Beaches
                   </Link>
                 </li>
               ))}

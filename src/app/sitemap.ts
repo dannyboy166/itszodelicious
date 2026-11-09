@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://itszodelicious.com.au";
+import { services } from "@/lib/services";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -11,9 +11,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.6, changeFrequency: "monthly" as const },
     { path: "/faq", priority: 0.6, changeFrequency: "monthly" as const },
     { path: "/enquire", priority: 0.6, changeFrequency: "monthly" as const },
+    ...services.map((s) => ({
+      path: `/${s.slug}`,
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+    })),
   ];
 
-  const lastModified = new Date("2026-08-25");
+  const lastModified = new Date("2026-11-09");
 
   return routes.map((route) => ({
     url: `${siteUrl}${route.path}`,
