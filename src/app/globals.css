@@ -10,11 +10,14 @@
 
 @theme inline {
   --color-primary: #E89AB3;
-  --color-primary-dark: #d4809e;
+  --color-primary-dark: #7E2F4D;
+  /* Deeper pink for text and button fills so they pass WCAG contrast on cream/blush */
+  --color-primary-deep: #A03D63;
   --color-light-pink: #F7DDE4;
   --color-cream: #FFF8F4;
   --color-gold: #D8B46A;
   --color-gold-dark: #c4a05a;
+  --color-gold-deep: #7A5C1E;
   --color-dark: #2F2F2F;
   --font-sans: var(--font-poppins);
   --font-script: var(--font-great-vibes);

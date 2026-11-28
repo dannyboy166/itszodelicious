@@ -38,19 +38,19 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   href="/pricing"
-                  className="bg-primary text-white px-8 py-3 rounded-full font-medium hover:bg-primary-dark transition-colors text-center"
+                  className="bg-primary-deep text-white px-8 py-3 rounded-full font-medium hover:bg-primary-dark transition-colors text-center"
                 >
                   View Pricing
                 </Link>
                 <Link
                   href="/gallery"
-                  className="border-2 border-primary text-primary px-8 py-3 rounded-full font-medium hover:bg-primary hover:text-white transition-colors text-center"
+                  className="border-2 border-primary-deep text-primary-deep px-8 py-3 rounded-full font-medium hover:bg-primary-deep hover:text-white transition-colors text-center"
                 >
                   Gallery
                 </Link>
                 <Link
                   href="/enquire"
-                  className="border-2 border-gold text-gold px-8 py-3 rounded-full font-medium hover:bg-gold hover:text-white transition-colors text-center"
+                  className="border-2 border-gold-deep text-gold-deep px-8 py-3 rounded-full font-medium hover:bg-gold hover:text-white transition-colors text-center"
                 >
                   Enquire Now
                 </Link>
@@ -77,7 +77,7 @@ export default function Home() {
       {/* Introduction Section */}
       <section className="py-20 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-script text-4xl sm:text-5xl text-primary mb-2">Welcome to</h2>
+          <h2 className="font-script text-4xl sm:text-5xl text-primary-deep mb-2">Welcome to</h2>
           <h3 className="font-serif text-2xl sm:text-3xl tracking-wider text-dark mb-8">
             IT&apos;S ZO DELICIOUS
           </h3>
@@ -85,13 +85,13 @@ export default function Home() {
             Homemade cupcakes, cakes and sweet treats made on Sydney&apos;s Northern Beaches.
             Every order is baked fresh and customised to suit your celebration.
           </p>
-          <p className="text-dark/60 leading-relaxed mt-4">
-            From <Link href="/cupcakes-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">custom cupcakes</Link> and{" "}
-            <Link href="/number-cakes-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">number cakes</Link> to{" "}
-            <Link href="/birthday-cakes-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">birthday cakes</Link> and{" "}
-            <Link href="/dessert-boxes-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">dessert boxes</Link>, I bake
+          <p className="text-dark/70 leading-relaxed mt-4">
+            From <Link href="/cupcakes-northern-beaches" className="text-primary-deep underline underline-offset-2 hover:text-primary-dark">custom cupcakes</Link> and{" "}
+            <Link href="/number-cakes-northern-beaches" className="text-primary-deep underline underline-offset-2 hover:text-primary-dark">number cakes</Link> to{" "}
+            <Link href="/birthday-cakes-northern-beaches" className="text-primary-deep underline underline-offset-2 hover:text-primary-dark">birthday cakes</Link> and{" "}
+            <Link href="/dessert-boxes-northern-beaches" className="text-primary-deep underline underline-offset-2 hover:text-primary-dark">dessert boxes</Link>, I bake
             everything from scratch and{" "}
-            <Link href="/cake-delivery-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">deliver across the Northern Beaches</Link>{" "}
+            <Link href="/cake-delivery-northern-beaches" className="text-primary-deep underline underline-offset-2 hover:text-primary-dark">deliver across the Northern Beaches</Link>{" "}
             — Manly, Dee Why, Brookvale, Frenchs Forest, Narrabeen, Mona Vale, Avalon and everywhere in between.
           </p>
         </div>
@@ -145,34 +145,34 @@ export default function Home() {
             {/* Freshly Baked */}
             <div className="text-center p-8 bg-white rounded-2xl shadow-sm">
               <div className="w-16 h-16 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg aria-hidden="true" className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-8 h-8 text-primary-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
               <h3 className="font-serif text-lg tracking-wide text-dark mb-2">Freshly Baked</h3>
-              <p className="text-dark/60 text-sm">Made fresh for every order.</p>
+              <p className="text-dark/70 text-sm">Made fresh for every order.</p>
             </div>
 
             {/* Custom Designs */}
             <div className="text-center p-8 bg-white rounded-2xl shadow-sm">
               <div className="w-16 h-16 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg aria-hidden="true" className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-8 h-8 text-primary-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
                 </svg>
               </div>
               <h3 className="font-serif text-lg tracking-wide text-dark mb-2">Custom Designs</h3>
-              <p className="text-dark/60 text-sm">Colours and themes tailored to your event.</p>
+              <p className="text-dark/70 text-sm">Colours and themes tailored to your event.</p>
             </div>
 
             {/* Made With Love */}
             <div className="text-center p-8 bg-white rounded-2xl shadow-sm">
               <div className="w-16 h-16 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg aria-hidden="true" className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-8 h-8 text-primary-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
               </div>
               <h3 className="font-serif text-lg tracking-wide text-dark mb-2">Made With Love</h3>
-              <p className="text-dark/60 text-sm">Every order is personally baked and decorated by Zoe.</p>
+              <p className="text-dark/70 text-sm">Every order is personally baked and decorated by Zoe.</p>
             </div>
           </div>
         </div>
@@ -185,7 +185,7 @@ export default function Home() {
             FOLLOW ALONG
           </h2>
           <div className="w-16 h-0.5 bg-gold mx-auto mb-8" />
-          <p className="text-dark/60 mb-8">
+          <p className="text-dark/70 mb-8">
             Follow us on Instagram for the latest creations, behind-the-scenes and more.
           </p>
 
@@ -229,15 +229,15 @@ export default function Home() {
       {/* Call To Action */}
       <section className="py-20 bg-light-pink">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-script text-4xl sm:text-5xl text-primary mb-4">
+          <h2 className="font-script text-4xl sm:text-5xl text-primary-deep mb-4">
             Ready to order something delicious?
           </h2>
-          <p className="text-dark/60 mb-8 text-lg">
+          <p className="text-dark/70 mb-8 text-lg">
             Get in touch to place your custom order today.
           </p>
           <Link
             href="/order"
-            className="inline-block bg-primary text-white px-10 py-4 rounded-full font-semibold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/30"
+            className="inline-block bg-primary-deep text-white px-10 py-4 rounded-full font-semibold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/30"
           >
             Order Now
           </Link>

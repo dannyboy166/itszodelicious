@@ -91,7 +91,7 @@ export default function ServicePage({ slug }: { slug: string }) {
             {service.h1}
           </h1>
           <div className="w-16 h-0.5 bg-gold mx-auto mb-6" />
-          <p className="font-script text-3xl text-primary">{service.tagline}</p>
+          <p className="font-script text-3xl text-primary-deep">{service.tagline}</p>
         </div>
       </section>
 
@@ -123,7 +123,7 @@ export default function ServicePage({ slug }: { slug: string }) {
             ))}
           </div>
           <p className="text-center mt-8">
-            <Link href="/gallery" className="text-primary font-medium hover:text-primary-dark">
+            <Link href="/gallery" className="text-primary-deep font-medium hover:text-primary-dark">
               See more in the gallery →
             </Link>
           </p>
@@ -136,7 +136,7 @@ export default function ServicePage({ slug }: { slug: string }) {
           {service.highlights.map((h) => (
             <div key={h.title} className="text-center p-8 bg-cream rounded-2xl">
               <h2 className="font-serif text-lg tracking-wide text-dark mb-2">{h.title}</h2>
-              <p className="text-dark/60 text-sm">{h.text}</p>
+              <p className="text-dark/70 text-sm">{h.text}</p>
             </div>
           ))}
         </div>
@@ -159,7 +159,7 @@ export default function ServicePage({ slug }: { slug: string }) {
                     <h3 className="font-semibold text-dark text-lg">{item.name}</h3>
                     <p className="text-dark/50 text-sm mt-1">{item.description}</p>
                   </div>
-                  <div className="text-primary font-serif text-2xl sm:text-3xl font-bold shrink-0">
+                  <div className="text-primary-deep font-serif text-2xl sm:text-3xl font-bold shrink-0">
                     {item.price}
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export default function ServicePage({ slug }: { slug: string }) {
               {Object.entries(deliverySuburbs).map(([area, suburbs]) => (
                 <div key={area} className="bg-white rounded-2xl p-6 shadow-sm">
                   <h3 className="font-semibold text-dark mb-3">{area}</h3>
-                  <p className="text-dark/60 text-sm leading-relaxed">{suburbs.join(" · ")}</p>
+                  <p className="text-dark/70 text-sm leading-relaxed">{suburbs.join(" · ")}</p>
                 </div>
               ))}
             </div>
@@ -207,11 +207,11 @@ export default function ServicePage({ slug }: { slug: string }) {
               ["Delivery or pickup", "Everything is baked fresh and delivered on the Northern Beaches, or ready to collect."],
             ].map(([title, text], i) => (
               <li key={title} className="text-center p-6">
-                <div className="w-10 h-10 rounded-full bg-primary text-white font-semibold flex items-center justify-center mx-auto mb-3">
+                <div className="w-10 h-10 rounded-full bg-primary-deep text-white font-semibold flex items-center justify-center mx-auto mb-3">
                   {i + 1}
                 </div>
                 <h3 className="font-semibold text-dark mb-2">{title}</h3>
-                <p className="text-dark/60 text-sm">{text}</p>
+                <p className="text-dark/70 text-sm">{text}</p>
               </li>
             ))}
           </ol>
@@ -229,14 +229,14 @@ export default function ServicePage({ slug }: { slug: string }) {
               <details key={faq.question} className="group bg-white rounded-2xl shadow-sm">
                 <summary className="cursor-pointer list-none px-6 sm:px-8 py-5 font-medium text-dark flex justify-between items-center gap-4">
                   {faq.question}
-                  <span aria-hidden="true" className="text-primary transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                  <span aria-hidden="true" className="text-primary-deep transition-transform group-open:rotate-45 text-xl leading-none">+</span>
                 </summary>
-                <p className="px-6 sm:px-8 pb-6 text-dark/60 leading-relaxed">{faq.answer}</p>
+                <p className="px-6 sm:px-8 pb-6 text-dark/70 leading-relaxed">{faq.answer}</p>
               </details>
             ))}
           </div>
           <p className="text-center mt-8 text-sm">
-            <Link href="/faq" className="text-primary font-medium hover:text-primary-dark">
+            <Link href="/faq" className="text-primary-deep font-medium hover:text-primary-dark">
               More questions answered in the FAQ →
             </Link>
           </p>
@@ -252,7 +252,7 @@ export default function ServicePage({ slug }: { slug: string }) {
               <Link
                 key={r.slug}
                 href={`/${r.slug}`}
-                className="border-2 border-primary text-primary px-6 py-2.5 rounded-full text-sm font-medium hover:bg-primary hover:text-white transition-colors"
+                className="border-2 border-primary-deep text-primary-deep px-6 py-2.5 rounded-full text-sm font-medium hover:bg-primary-deep hover:text-white transition-colors"
               >
                 {r.h1.replace(" on the Northern Beaches", "")}
               </Link>
@@ -264,22 +264,22 @@ export default function ServicePage({ slug }: { slug: string }) {
       {/* CTA */}
       <section className="py-20 bg-light-pink">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-script text-4xl sm:text-5xl text-primary mb-4">
+          <h2 className="font-script text-4xl sm:text-5xl text-primary-deep mb-4">
             Let&apos;s make your celebration delicious
           </h2>
-          <p className="text-dark/60 mb-8 text-lg">
+          <p className="text-dark/70 mb-8 text-lg">
             Tell me your date and ideas and I&apos;ll get back to you with a quote.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/order"
-              className="bg-primary text-white px-10 py-4 rounded-full font-semibold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/30"
+              className="bg-primary-deep text-white px-10 py-4 rounded-full font-semibold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/30"
             >
               Order Now
             </Link>
             <a
               href="tel:+61451997323"
-              className="border-2 border-primary text-primary px-10 py-4 rounded-full font-semibold text-lg hover:bg-primary hover:text-white transition-colors"
+              className="border-2 border-primary-deep text-primary-deep px-10 py-4 rounded-full font-semibold text-lg hover:bg-primary-deep hover:text-white transition-colors"
             >
               Call 0451 997 323
             </a>

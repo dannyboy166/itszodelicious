@@ -118,7 +118,7 @@ export default function GalleryClient() {
             GALLERY
           </h1>
           <div className="w-16 h-0.5 bg-gold mx-auto mb-6" />
-          <p className="text-dark/60 text-lg">
+          <p className="text-dark/70 text-lg">
             Browse our latest creations and find inspiration for your next order.
           </p>
         </div>
@@ -135,8 +135,8 @@ export default function GalleryClient() {
                 onClick={() => setActiveCategory(category)}
                 className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
                   activeCategory === category
-                    ? "bg-primary text-white"
-                    : "bg-white text-dark/60 hover:text-primary hover:bg-light-pink"
+                    ? "bg-primary-deep text-white"
+                    : "bg-white text-dark/70 hover:text-primary hover:bg-light-pink"
                 }`}
               >
                 {category}

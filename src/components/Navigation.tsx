@@ -46,7 +46,7 @@ export default function Navigation() {
             ))}
             <Link
               href="/order"
-              className="bg-primary text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-primary-dark transition-colors"
+              className="bg-primary-deep text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-primary-dark transition-colors"
             >
               ORDER NOW
             </Link>
@@ -88,7 +88,7 @@ export default function Navigation() {
             <Link
               href="/order"
               onClick={() => setIsOpen(false)}
-              className="block bg-primary text-white px-6 py-3 rounded-full text-sm font-semibold text-center hover:bg-primary-dark transition-colors mt-4"
+              className="block bg-primary-deep text-white px-6 py-3 rounded-full text-sm font-semibold text-center hover:bg-primary-dark transition-colors mt-4"
             >
               ORDER NOW
             </Link>

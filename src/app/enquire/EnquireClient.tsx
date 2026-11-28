@@ -39,12 +39,12 @@ export default function EnquireClient() {
             ENQUIRE
           </h1>
           <div className="w-16 h-0.5 bg-gold mx-auto mb-6" />
-          <p className="text-dark/60 text-lg">
+          <p className="text-dark/70 text-lg">
             Have a question? Fill in the form below and I&apos;ll get back to you as soon as possible.
           </p>
           <p className="text-dark/40 text-sm mt-2">
             Ready to place an order?{" "}
-            <Link href="/order" className="text-primary hover:text-primary-dark transition-colors underline">
+            <Link href="/order" className="text-primary-deep hover:text-primary-dark transition-colors underline">
               Use our order form instead
             </Link>
           </p>
@@ -57,19 +57,19 @@ export default function EnquireClient() {
           {submitted ? (
             <div className="bg-white rounded-3xl p-12 shadow-sm text-center">
               <div className="w-20 h-20 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-10 h-10 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-10 h-10 text-primary-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <h2 className="font-serif text-2xl tracking-wider text-dark mb-4">
                 THANK YOU!
               </h2>
-              <p className="text-dark/60 mb-6">
+              <p className="text-dark/70 mb-6">
                 Your enquiry has been sent. I&apos;ll get back to you as soon as possible!
               </p>
               <button
                 onClick={() => setSubmitted(false)}
-                className="text-primary font-medium hover:text-primary-dark transition-colors"
+                className="text-primary-deep font-medium hover:text-primary-dark transition-colors"
               >
                 Send another enquiry
               </button>
@@ -101,7 +101,7 @@ export default function EnquireClient() {
               {/* Name */}
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-dark mb-2">
-                  Name <span className="text-primary">*</span>
+                  Name <span className="text-primary-deep">*</span>
                 </label>
                 <input
                   type="text"
@@ -116,7 +116,7 @@ export default function EnquireClient() {
               {/* Email */}
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-dark mb-2">
-                  Email <span className="text-primary">*</span>
+                  Email <span className="text-primary-deep">*</span>
                 </label>
                 <input
                   type="email"
@@ -159,7 +159,7 @@ export default function EnquireClient() {
               {/* Message */}
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-dark mb-2">
-                  Message <span className="text-primary">*</span>
+                  Message <span className="text-primary-deep">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -175,7 +175,7 @@ export default function EnquireClient() {
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full bg-primary text-white py-4 rounded-full font-semibold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full bg-primary-deep text-white py-4 rounded-full font-semibold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {sending ? "Sending..." : "Send Enquiry"}
               </button>
@@ -196,7 +196,7 @@ export default function EnquireClient() {
             <p className="text-dark/50 text-sm mb-2">Or email directly:</p>
             <a
               href="mailto:hello@itszodelicious.com.au"
-              className="text-primary font-medium hover:text-primary-dark transition-colors"
+              className="text-primary-deep font-medium hover:text-primary-dark transition-colors"
             >
               hello@itszodelicious.com.au
             </a>

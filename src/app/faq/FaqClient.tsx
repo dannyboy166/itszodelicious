@@ -16,7 +16,7 @@ export default function FaqClient() {
             FAQ
           </h1>
           <div className="w-16 h-0.5 bg-gold mx-auto mb-6" />
-          <p className="text-dark/60 text-lg">
+          <p className="text-dark/70 text-lg">
             Got questions? Here are some answers to the most common ones.
           </p>
         </div>
@@ -43,7 +43,7 @@ export default function FaqClient() {
                     {faq.question}
                   </span>
                   <svg
-                    className={`w-5 h-5 text-primary shrink-0 transition-transform duration-300 ${
+                    className={`w-5 h-5 text-primary-deep shrink-0 transition-transform duration-300 ${
                       openIndex === index ? "rotate-180" : ""
                     }`}
                     fill="none"
@@ -61,7 +61,7 @@ export default function FaqClient() {
                 </button>
                 {openIndex === index && (
                   <div id={`faq-answer-${index}`} className="px-6 sm:px-8 pb-6">
-                    <p className="text-dark/60 leading-relaxed text-sm">
+                    <p className="text-dark/70 leading-relaxed text-sm">
                       {faq.answer}
                     </p>
                   </div>
@@ -75,7 +75,7 @@ export default function FaqClient() {
             <p className="text-dark/50 mb-4">Still have questions?</p>
             <Link
               href="/enquire"
-              className="inline-block bg-primary text-white px-8 py-3 rounded-full font-medium hover:bg-primary-dark transition-colors"
+              className="inline-block bg-primary-deep text-white px-8 py-3 rounded-full font-medium hover:bg-primary-dark transition-colors"
             >
               Get in Touch
             </Link>

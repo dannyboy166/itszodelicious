@@ -169,7 +169,7 @@ export default function AvailabilityDatePicker({
                     past
                       ? "text-dark/20 cursor-not-allowed"
                       : isSelected
-                        ? "bg-primary text-white"
+                        ? "bg-primary-deep text-white"
                         : entry?.status === "full"
                           ? "bg-gray-100 text-dark/30 line-through cursor-not-allowed"
                           : entry?.status === "limited"

@@ -41,7 +41,7 @@ export default function AboutPage() {
 
             {/* Story */}
             <div className="flex-1">
-              <h2 className="font-script text-5xl text-primary mb-6">
+              <h2 className="font-script text-5xl text-primary-deep mb-6">
                 Hi, I&apos;m Zoe!
               </h2>
               <div className="space-y-4 text-dark/70 leading-relaxed">
@@ -69,7 +69,7 @@ export default function AboutPage() {
               <div className="mt-8">
                 <Link
                   href="/order"
-                  className="inline-block bg-primary text-white px-8 py-3 rounded-full font-medium hover:bg-primary-dark transition-colors"
+                  className="inline-block bg-primary-deep text-white px-8 py-3 rounded-full font-medium hover:bg-primary-dark transition-colors"
                 >
                   Let&apos;s Create Something Sweet
                 </Link>
@@ -85,7 +85,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
             <div>
               <div className="w-14 h-14 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg aria-hidden="true" className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-7 h-7 text-primary-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
                 </svg>
               </div>
@@ -94,7 +94,7 @@ export default function AboutPage() {
             </div>
             <div>
               <div className="w-14 h-14 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg aria-hidden="true" className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-7 h-7 text-primary-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
               </div>
@@ -103,7 +103,7 @@ export default function AboutPage() {
             </div>
             <div>
               <div className="w-14 h-14 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg aria-hidden="true" className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" className="w-7 h-7 text-primary-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>

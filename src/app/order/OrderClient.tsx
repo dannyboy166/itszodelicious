@@ -102,12 +102,12 @@ export default function OrderClient() {
             ORDER NOW
           </h1>
           <div className="w-16 h-0.5 bg-gold mx-auto mb-6" />
-          <p className="text-dark/60 text-lg">
+          <p className="text-dark/70 text-lg">
             Fill in the details below and I&apos;ll get back to you with a quote.
           </p>
           <p className="text-dark/40 text-sm mt-2">
             Just have a question?{" "}
-            <Link href="/enquire" className="text-primary hover:text-primary-dark transition-colors underline">
+            <Link href="/enquire" className="text-primary-deep hover:text-primary-dark transition-colors underline">
               Send an enquiry instead
             </Link>
           </p>
@@ -120,14 +120,14 @@ export default function OrderClient() {
           {submitted ? (
             <div className="bg-white rounded-3xl p-12 shadow-sm text-center">
               <div className="w-20 h-20 bg-light-pink rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-10 h-10 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-10 h-10 text-primary-deep" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <h2 className="font-serif text-2xl tracking-wider text-dark mb-4">
                 THANK YOU!
               </h2>
-              <p className="text-dark/60 mb-6">
+              <p className="text-dark/70 mb-6">
                 Your order has been submitted. I&apos;ll get back to you as soon as possible with a quote!
               </p>
               <button
@@ -135,7 +135,7 @@ export default function OrderClient() {
                   setSubmitted(false);
                   setProductType("");
                 }}
-                className="text-primary font-medium hover:text-primary-dark transition-colors"
+                className="text-primary-deep font-medium hover:text-primary-dark transition-colors"
               >
                 Submit another order
               </button>
@@ -173,7 +173,7 @@ export default function OrderClient() {
                   {/* Name */}
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-dark mb-2">
-                      Name <span className="text-primary">*</span>
+                      Name <span className="text-primary-deep">*</span>
                     </label>
                     <input
                       type="text"
@@ -188,7 +188,7 @@ export default function OrderClient() {
                   {/* Email */}
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-dark mb-2">
-                      Email <span className="text-primary">*</span>
+                      Email <span className="text-primary-deep">*</span>
                     </label>
                     <input
                       type="email"
@@ -225,7 +225,7 @@ export default function OrderClient() {
                   {/* Product Type */}
                   <div>
                     <label htmlFor="product_type" className="block text-sm font-medium text-dark mb-2">
-                      Product Type <span className="text-primary">*</span>
+                      Product Type <span className="text-primary-deep">*</span>
                     </label>
                     <select
                       id="product_type"
@@ -308,7 +308,7 @@ export default function OrderClient() {
                           type="radio"
                           name="pickup_or_delivery"
                           value="Pickup"
-                          className="w-4 h-4 text-primary border-gray-300 focus:ring-primary"
+                          className="w-4 h-4 text-primary-deep border-gray-300 focus:ring-primary"
                         />
                         <span className="text-dark text-sm">Pickup</span>
                       </label>
@@ -317,7 +317,7 @@ export default function OrderClient() {
                           type="radio"
                           name="pickup_or_delivery"
                           value="Delivery"
-                          className="w-4 h-4 text-primary border-gray-300 focus:ring-primary"
+                          className="w-4 h-4 text-primary-deep border-gray-300 focus:ring-primary"
                         />
                         <span className="text-dark text-sm">Delivery</span>
                       </label>
@@ -434,7 +434,7 @@ export default function OrderClient() {
                           id="attachment"
                           name="attachment"
                           accept="image/*"
-                          className="w-full px-4 py-3 rounded-xl border border-dashed border-gray-300 focus:border-primary outline-none transition-colors text-dark/60 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-light-pink file:text-primary file:font-medium file:text-sm file:cursor-pointer hover:file:bg-primary hover:file:text-white"
+                          className="w-full px-4 py-3 rounded-xl border border-dashed border-gray-300 focus:border-primary outline-none transition-colors text-dark/70 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-light-pink file:text-primary file:font-medium file:text-sm file:cursor-pointer hover:file:bg-primary hover:file:text-white"
                         />
                       </div>
                       <p className="text-dark/40 text-xs mt-1">
@@ -500,7 +500,7 @@ export default function OrderClient() {
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full bg-primary text-white py-4 rounded-full font-semibold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full bg-primary-deep text-white py-4 rounded-full font-semibold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {sending ? "Sending..." : "Submit Order"}
               </button>
@@ -521,7 +521,7 @@ export default function OrderClient() {
             <p className="text-dark/50 text-sm mb-2">Or email directly:</p>
             <a
               href="mailto:hello@itszodelicious.com.au"
-              className="text-primary font-medium hover:text-primary-dark transition-colors"
+              className="text-primary-deep font-medium hover:text-primary-dark transition-colors"
             >
               hello@itszodelicious.com.au
             </a>
