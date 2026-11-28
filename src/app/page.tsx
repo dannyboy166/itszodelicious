@@ -27,6 +27,8 @@ export default function Home() {
                 alt="It's Zo Delicious"
                 width={500}
                 height={500}
+                // Only shown from lg up; the 1px fallback stops mobile preloading a big hidden logo
+                sizes="(min-width: 1024px) 448px, 1px"
                 className="mb-6 w-80 sm:w-96 lg:w-[28rem] h-auto hidden lg:block"
                 priority
               />
@@ -84,12 +86,12 @@ export default function Home() {
             Every order is baked fresh and customised to suit your celebration.
           </p>
           <p className="text-dark/60 leading-relaxed mt-4">
-            From <Link href="/cupcakes-northern-beaches" className="text-primary hover:text-primary-dark">custom cupcakes</Link> and{" "}
-            <Link href="/number-cakes-northern-beaches" className="text-primary hover:text-primary-dark">number cakes</Link> to{" "}
-            <Link href="/birthday-cakes-northern-beaches" className="text-primary hover:text-primary-dark">birthday cakes</Link> and{" "}
-            <Link href="/dessert-boxes-northern-beaches" className="text-primary hover:text-primary-dark">dessert boxes</Link>, I bake
+            From <Link href="/cupcakes-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">custom cupcakes</Link> and{" "}
+            <Link href="/number-cakes-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">number cakes</Link> to{" "}
+            <Link href="/birthday-cakes-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">birthday cakes</Link> and{" "}
+            <Link href="/dessert-boxes-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">dessert boxes</Link>, I bake
             everything from scratch and{" "}
-            <Link href="/cake-delivery-northern-beaches" className="text-primary hover:text-primary-dark">deliver across the Northern Beaches</Link>{" "}
+            <Link href="/cake-delivery-northern-beaches" className="text-primary underline underline-offset-2 hover:text-primary-dark">deliver across the Northern Beaches</Link>{" "}
             — Manly, Dee Why, Brookvale, Frenchs Forest, Narrabeen, Mona Vale, Avalon and everywhere in between.
           </p>
         </div>
@@ -203,6 +205,7 @@ export default function Home() {
                   alt={img.alt}
                   width={300}
                   height={300}
+                  sizes="(min-width: 768px) 300px, 33vw"
                   className="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
                 />
               </div>

@@ -109,7 +109,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="border-t border-gray-700 mt-10 pt-6 text-center">
-          <p className="text-gray-500 text-xs">
+          <p className="text-gray-400 text-xs">
             &copy; {new Date().getFullYear()} It&apos;s Zo Delicious. All rights reserved.
           </p>
         </div>

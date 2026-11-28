@@ -27,6 +27,7 @@ export default function Navigation() {
               alt="It's Zo Delicious"
               width={500}
               height={210}
+              sizes="190px"
               className="h-20 w-auto"
               priority
             />
