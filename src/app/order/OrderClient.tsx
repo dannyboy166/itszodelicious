@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { sendToFormSubmit } from "@/lib/formsubmit";
+import { sendForm } from "@/lib/sendForm";
 import AvailabilityDatePicker from "@/components/AvailabilityDatePicker";
 
 export default function OrderClient() {
@@ -17,7 +17,7 @@ export default function OrderClient() {
     setError(false);
     const data = new FormData(e.currentTarget);
     try {
-      await sendToFormSubmit(data);
+      await sendForm(data, "order");
       setSubmitted(true);
       // Also save the booking to Zoe's admin calendar. Non-blocking: the email
       // above is the source of truth, so a calendar-save failure never breaks
@@ -499,7 +499,7 @@ export default function OrderClient() {
               </button>
               {sending && (
                 <p className="text-center text-sm text-dark/60" role="status">
-                  Sending can take up to a minute. Please keep this page open.
+                  Sending… please keep this page open.
                 </p>
               )}
               {error && (

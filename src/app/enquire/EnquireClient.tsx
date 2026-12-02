@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { sendToFormSubmit } from "@/lib/formsubmit";
+import { sendForm } from "@/lib/sendForm";
 
 export default function EnquireClient() {
   const [submitted, setSubmitted] = useState(false);
@@ -14,7 +14,7 @@ export default function EnquireClient() {
     setSending(true);
     setError(false);
     try {
-      await sendToFormSubmit(new FormData(e.currentTarget));
+      await sendForm(new FormData(e.currentTarget), "enquiry");
       setSubmitted(true);
     } catch {
       setError(true);
@@ -174,7 +174,7 @@ export default function EnquireClient() {
               </button>
               {sending && (
                 <p className="text-center text-sm text-dark/60" role="status">
-                  Sending can take up to a minute. Please keep this page open.
+                  Sending… please keep this page open.
                 </p>
               )}
               {error && (
