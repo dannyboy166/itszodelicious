@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { sendToFormSubmit } from "@/lib/formsubmit";
 
 export default function EnquireClient() {
   const [submitted, setSubmitted] = useState(false);
@@ -13,15 +14,7 @@ export default function EnquireClient() {
     setSending(true);
     setError(false);
     try {
-      const res = await fetch(
-        "https://formsubmit.co/ajax/hello@itszodelicious.com.au",
-        {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(e.currentTarget),
-        }
-      );
-      if (!res.ok) throw new Error("Submission failed");
+      await sendToFormSubmit(new FormData(e.currentTarget));
       setSubmitted(true);
     } catch {
       setError(true);
@@ -179,6 +172,11 @@ export default function EnquireClient() {
               >
                 {sending ? "Sending..." : "Send Enquiry"}
               </button>
+              {sending && (
+                <p className="text-center text-sm text-dark/60" role="status">
+                  Sending can take up to a minute. Please keep this page open.
+                </p>
+              )}
               {error && (
                 <p className="text-center text-sm text-red-500">
                   Something went wrong. Please try again, or email{" "}

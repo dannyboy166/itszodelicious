@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { sendToFormSubmit } from "@/lib/formsubmit";
 import AvailabilityDatePicker from "@/components/AvailabilityDatePicker";
 
 export default function OrderClient() {
@@ -16,15 +17,7 @@ export default function OrderClient() {
     setError(false);
     const data = new FormData(e.currentTarget);
     try {
-      const res = await fetch(
-        "https://formsubmit.co/ajax/hello@itszodelicious.com.au",
-        {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: data,
-        }
-      );
-      if (!res.ok) throw new Error("Submission failed");
+      await sendToFormSubmit(data);
       setSubmitted(true);
       // Also save the booking to Zoe's admin calendar. Non-blocking: the email
       // above is the source of truth, so a calendar-save failure never breaks
@@ -504,6 +497,11 @@ export default function OrderClient() {
               >
                 {sending ? "Sending..." : "Submit Order"}
               </button>
+              {sending && (
+                <p className="text-center text-sm text-dark/60" role="status">
+                  Sending can take up to a minute. Please keep this page open.
+                </p>
+              )}
               {error && (
                 <p className="text-center text-sm text-red-500">
                   Something went wrong. Please try again, or email{" "}
