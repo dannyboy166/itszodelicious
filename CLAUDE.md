@@ -59,12 +59,20 @@ public/images/
   descriptive `alt`. Featured grid = square (`aspect-square`); hero = landscape (`aspect-[3/2]`).
 - **Colours** (Tailwind tokens, defined in `src/app/globals.css`):
   `primary`/`primary-dark` (pink), `light-pink`, `cream`, `gold`/`gold-dark`, `dark`.
-- **Forms** submit via `fetch()` (POST, `e.preventDefault()`) to the FormSubmit **AJAX** endpoint
-  `https://formsubmit.co/ajax/hello@itszodelicious.com.au`, so the in-app "THANK YOU!" success UI
-  (client-side `useState`) actually shows instead of navigating away. Order + enquire share the
-  same endpoint. FormSubmit is **activated** (done 2026-08-31) and the `hello@` Zoho mailbox is live,
-  so submissions deliver. Note: FormSubmit's free tier appends a sponsor ad to the *notification*
-  emails only (not customer-facing). Switch to Resend if that ever needs removing.
+- **Forms** (order + enquire) submit via `sendForm()` in `src/lib/sendForm.ts` → our own
+  **`POST /api/contact`** (`src/app/api/contact/route.ts`), which emails Zoe via the **Resend** REST
+  API (from `website@`, Reply-To = customer, inspiration photo attached) and sends the customer a
+  confirmation from `hello@`. Subjects/confirmation text are fixed server-side; honeypot `_honey`
+  checked server-side. Env: **`RESEND_API_KEY`** (Production; sending-only key scoped to
+  `itszodelicious.com.au`, in Daniel's Resend Pro account; domain verified via GoDaddy DNS
+  `resend._domainkey` TXT + `send`/`rsend` CNAMEs — Resend *receiving* is OFF, Zoho handles mail).
+  Photos >1.5MB are downscaled in the browser (Vercel 4.5MB body limit).
+  **Fallback:** if `/api/contact` returns non-2xx (e.g. 503 when the key is missing) the client
+  posts to FormSubmit (`formsubmit.co/ajax/hello@…`), so the forms keep FormSubmit's hidden fields.
+  FormSubmit answers 200 + `success:"false"` when unactivated — always check `success`, never just
+  `res.ok`. FormSubmit is slow (60–80s in Dec 2026); Resend responds in ~1s.
+- **One host:** `next.config.ts` 308-redirects `www.` → apex (www used to be served separately,
+  which split SEO and made FormSubmit need re-activation).
 - Contact email is `hello@itszodelicious.com.au`; Instagram `@itszodelicious`; phone `0451 997 323`.
 
 ## Admin (bookings calendar)
